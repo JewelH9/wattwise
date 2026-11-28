@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "author": "JEWEL HOSSAIN",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 96,
+      "left": -4.76,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 35,
+      "left": -124.8,
+      "attrs": { "color": "yellow", "xray": "1", "bounce": "1" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": 17.9,
+      "left": 153.4,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    ["esp:TX", "$serialMonitor:RX", "", []],
+    ["esp:RX", "$serialMonitor:TX", "", []],
+    ["btn1:1.l", "esp:14", "red", ["h-9.6", "v182.4"]],
+    ["pot1:VCC", "esp:3V3", "red", ["v9.6", "h-202.55"]],
+    ["pot1:SIG", "esp:34", "orange", ["h-0.4", "v240", "h-211.2", "v-163.2"]],
+    ["pot1:GND", "esp:GND.2", "black", ["h-86.4", "v28.8"]],
+    ["btn1:2.r", "esp:GND.2", "black", ["h0"]]
+  ],
+  "dependencies": {}
+}
