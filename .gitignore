@@ -4,4 +4,4 @@ dist/
 .env.*
 *.keystore
 *.jks
-firmware/secrets.h
+firmware/**/secrets.h
