@@ -1,3 +1,4 @@
+import { useDevices } from "../devices/DeviceContext";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
@@ -13,7 +14,7 @@ export default function LinkDevice() {
     e.preventDefault();
     setBusy(true);
     setError("");
-    const { error } = await supabase.rpc("claim_device", {
+    const { data, error } = await supabase.rpc("claim_device", {
       p_pairing_code: code,
       p_name: name || null,
     });
@@ -25,6 +26,8 @@ export default function LinkDevice() {
           : error.message,
       );
     } else {
+      await reload();
+      selectDevice(data); // claim_device returns the new device id
       navigate("/");
     }
   }

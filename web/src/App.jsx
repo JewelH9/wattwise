@@ -3,6 +3,9 @@ import { AuthProvider } from "./auth/AuthContext";
 import AppShell from "./components/AppShell";
 import Auth from "./pages/Auth";
 import Dashboard from "./pages/Dashboard";
+import History from "./pages/History";
+import Alerts from "./pages/Alerts";
+import Settings from "./pages/Settings";
 import LinkDevice from "./pages/LinkDevice";
 
 export default function App() {
@@ -13,6 +16,9 @@ export default function App() {
           <Route path="/login" element={<Auth />} />
           <Route element={<AppShell />}>
             <Route index element={<Dashboard />} />
+            <Route path="history" element={<History />} />
+            <Route path="alerts" element={<Alerts />} />
+            <Route path="settings" element={<Settings />} />
             <Route path="link" element={<LinkDevice />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
