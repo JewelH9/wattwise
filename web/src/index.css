@@ -1,0 +1,249 @@
+:root {
+  --plate: #e6eaec; /* enamel background */
+  --surface: #f6f8f9;
+  --ink: #15202b;
+  --ink-soft: #52616f;
+  --line: #c9d1d6;
+  --signal: #0a6fa8; /* live data, links */
+  --register: #c62f1f; /* the red decimal wheel; alerts and errors */
+  --ok: #1f7a4d;
+  --radius: 6px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--plate);
+  color: var(--ink);
+  font-family: "Archivo", system-ui, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2 {
+  margin: 0 0 0.5rem;
+  font-stretch: 80%;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+h1 {
+  font-size: 2.1rem;
+}
+h2 {
+  font-size: 1.4rem;
+}
+
+a {
+  color: var(--signal);
+}
+:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 2px;
+}
+
+.lead {
+  color: var(--ink-soft);
+  max-width: 36rem;
+  margin: 0 0 1.5rem;
+}
+.soft {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+.boot {
+  padding: 2rem;
+  color: var(--ink-soft);
+}
+.narrow {
+  max-width: 24rem;
+}
+
+/* ---------- App shell: bottom bar on phones, sidebar from 768px ---------- */
+.shell {
+  min-height: 100vh;
+}
+
+.nav {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: var(--ink);
+  padding: 0.5rem 0.5rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+}
+.nav a,
+.nav-out {
+  color: #dce3e8;
+  text-decoration: none;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius);
+  font: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.nav a.active {
+  background: #26394a;
+  color: #fff;
+}
+.brand {
+  display: none;
+}
+
+.page {
+  max-width: 56rem;
+  padding: calc(1.25rem + env(safe-area-inset-top, 0px)) 1.25rem 6rem;
+}
+
+@media (min-width: 768px) {
+  .shell {
+    display: grid;
+    grid-template-columns: 13rem 1fr;
+  }
+  .nav {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    padding: 1.5rem 1rem;
+  }
+  .nav a,
+  .nav-out {
+    text-align: left;
+  }
+  .nav-out {
+    margin-top: auto;
+  }
+  .brand {
+    display: block;
+    color: #fff;
+    font-stretch: 75%;
+    font-weight: 800;
+    font-size: 1.6rem;
+    margin-bottom: 1.5rem;
+  }
+  .page {
+    padding: 2rem 2rem 2rem;
+  }
+}
+
+/* ---------- Auth ---------- */
+.auth {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+.auth-box {
+  width: 100%;
+  max-width: 24rem;
+}
+.auth-box h1 {
+  font-size: 2.8rem;
+}
+.switch {
+  margin-top: 1.25rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Forms ---------- */
+.field {
+  display: grid;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+.field label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.field input {
+  font: inherit;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.btn {
+  width: 100%;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.75rem 1.1rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: #fff;
+  cursor: pointer;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.textbtn {
+  font: inherit;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--signal);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.msg {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+}
+.msg-error {
+  color: var(--register);
+}
+.msg-notice {
+  color: var(--ok);
+}
+
+/* ---------- Device list ---------- */
+.devices {
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.device {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+}
+.status::before {
+  content: "";
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--ink-soft);
+}
+.status.online::before {
+  background: var(--ok);
+}

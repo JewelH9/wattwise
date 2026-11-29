@@ -1,0 +1,23 @@
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { AuthProvider } from "./auth/AuthContext";
+import AppShell from "./components/AppShell";
+import Auth from "./pages/Auth";
+import Dashboard from "./pages/Dashboard";
+import LinkDevice from "./pages/LinkDevice";
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/login" element={<Auth />} />
+          <Route element={<AppShell />}>
+            <Route index element={<Dashboard />} />
+            <Route path="link" element={<LinkDevice />} />
+          </Route>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
+  );
+}
