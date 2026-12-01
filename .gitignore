@@ -6,3 +6,5 @@ dist/
 *.keystore
 *.jks
 firmware/**/secrets.h
+.venv/
+__pycache__/

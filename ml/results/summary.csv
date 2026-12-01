@@ -1,0 +1,8 @@
+,recall,recall,precision,precision,false_per_week,false_per_week,delay_min,delay_min,left_on,left_on,night_surge,night_surge,fridge_fault,fridge_fault
+,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+detector,,,,,,,,,,,,,,
+Hybrid (Isolation Forest + slot tail),0.43,0.17,0.73,0.12,1.33,0.98,50.88,41.22,0.77,0.25,0.44,0.29,0.08,0.09
+Isolation Forest,0.31,0.06,0.67,0.17,1.29,0.77,41.62,31.7,0.48,0.19,0.36,0.23,0.09,0.13
+Static threshold,0.43,0.11,0.74,0.12,1.33,0.78,19.75,2.24,0.56,0.18,0.66,0.23,0.08,0.06
+Time-of-day baseline v1 (median/MAD),0.22,0.03,0.53,0.14,1.75,0.85,69.5,33.0,0.55,0.06,0.0,0.0,0.11,0.12
+Time-of-day baseline v2 (per-slot tail),0.26,0.08,0.55,0.15,1.96,0.77,88.56,37.61,0.61,0.16,0.03,0.06,0.12,0.13

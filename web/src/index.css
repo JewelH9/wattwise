@@ -464,3 +464,41 @@ a {
 .slab-remove {
   margin-bottom: 1.2rem;
 }
+
+/* ---------- 5B: forecast and insights ---------- */
+.forecast,
+.insights {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.forecast-main {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.big-sm {
+  font-stretch: 70%;
+  font-weight: 800;
+  font-size: 2.6rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.insight {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 0.75rem;
+}
+.insight-num {
+  min-width: 5.5rem;
+  font-stretch: 70%;
+  font-weight: 800;
+  font-size: 2rem;
+  color: var(--signal);
+  font-variant-numeric: tabular-nums;
+}
+.insight p {
+  margin: 0.15rem 0 0;
+}

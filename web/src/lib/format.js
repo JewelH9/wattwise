@@ -1,5 +1,3 @@
-// Tariff slabs: [{upto_units: 100, rate: 3}, {upto_units: 200, rate: 5}, {upto_units: null, rate: 7}]
-// upto_units is the cumulative upper limit of each slab; null means "everything above".
 export function billFor(units, slabs, fixedCharge = 0) {
   let prev = 0;
   let total = 0;
@@ -35,3 +33,11 @@ export const fmtStamp = (ts) =>
     hour: "2-digit",
     minute: "2-digit",
   });
+
+export function marginalRate(units, slabs) {
+  for (const s of slabs ?? []) {
+    if (s.upto_units == null || units < Number(s.upto_units))
+      return Number(s.rate);
+  }
+  return 0;
+}

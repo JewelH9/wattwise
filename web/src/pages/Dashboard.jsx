@@ -4,6 +4,8 @@ import { supabase } from "../lib/supabase";
 import { useDevices } from "../devices/DeviceContext";
 import Register from "../components/Register";
 import { billFor, rupees, ago, fmtDay } from "../lib/format";
+import Forecast from "../components/Forecast";
+import Insights from "../components/Insights";
 
 const ONLINE_MS = 60_000;
 
@@ -237,6 +239,8 @@ export default function Dashboard() {
           it here.
         </p>
       )}
+      <Forecast deviceId={device.id} budget={budget} />
+      <Insights deviceId={device.id} tariff={tariff} cycleKwh={cycleKwh} />
     </>
   );
 }
