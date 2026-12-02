@@ -3,6 +3,9 @@ import { NavLink, Navigate, Outlet, useLocation } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../auth/AuthContext";
 import { DeviceProvider } from "../devices/DeviceContext";
+import { Capacitor } from "@capacitor/core";
+
+const LOGGED_OUT_HOME = Capacitor.isNativePlatform() ? "/login" : "/welcome";
 
 function useUnreadAlerts() {
   const [count, setCount] = useState(0);
@@ -70,7 +73,7 @@ function Layout() {
 export default function AppShell() {
   const { session, loading } = useAuth();
   if (loading) return <div className="boot">Loading…</div>;
-  if (!session) return <Navigate to="/login" replace />;
+  if (!session) return <Navigate to={LOGGED_OUT_HOME} replace />;
   return (
     <DeviceProvider>
       <Layout />

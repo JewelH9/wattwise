@@ -502,3 +502,83 @@ a {
 .insight p {
   margin: 0.15rem 0 0;
 }
+/* ---------- Landing page ---------- */
+.landing {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: calc(1.25rem + env(safe-area-inset-top, 0px))
+    clamp(1.25rem, 5vw, 4rem) 3rem;
+}
+.landing-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3rem;
+}
+.landing-brand {
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: 1.6rem;
+}
+.hero h1 {
+  font-size: clamp(2.4rem, 8vw, 5rem);
+  max-width: 18ch;
+  margin-bottom: 1rem;
+}
+.hero .lead {
+  max-width: 44rem;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.btn-inline {
+  width: auto;
+  display: inline-block;
+  text-decoration: none;
+  text-align: center;
+}
+.btn-light {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.features {
+  list-style: none;
+  margin: 3rem 0;
+  padding: 0;
+  display: grid;
+  gap: 1.5rem 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+.features li {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.features h2 {
+  font-size: 1.3rem;
+}
+.features p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+.install details {
+  margin: 0.5rem 0;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.install summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.install ol {
+  padding-left: 1.2rem;
+}
+.landing-foot {
+  margin-top: 3rem;
+}

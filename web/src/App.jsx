@@ -7,6 +7,7 @@ import History from "./pages/History";
 import Alerts from "./pages/Alerts";
 import Settings from "./pages/Settings";
 import LinkDevice from "./pages/LinkDevice";
+import Landing from "./pages/Landing";
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<Auth />} />
+          <Route path="/welcome" element={<Landing />} />
           <Route element={<AppShell />}>
             <Route index element={<Dashboard />} />
             <Route path="history" element={<History />} />

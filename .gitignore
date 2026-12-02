@@ -8,3 +8,7 @@ dist/
 firmware/**/secrets.h
 .venv/
 __pycache__/
+*.apk
+*.aab
+keystore.properties
+web/android/app/release/
