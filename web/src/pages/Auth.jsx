@@ -53,7 +53,9 @@ export default function Auth() {
       if (error) {
         console.error("Password reset request failed:", error);
         setError(
-          "We could not send the email right now. Please wait a minute and try again.",
+          error.status === 429
+            ? "Too many requests. Please wait a minute and try again."
+            : "We could not send the email right now. Please try again later.",
         );
       } else {
         // Same message whether or not the account exists, so nobody can use this form to find out who has one.
