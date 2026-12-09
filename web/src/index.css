@@ -624,3 +624,17 @@ a {
   padding: 0.5rem 0;
   border-bottom: 1px solid var(--line);
 }
+/* ---------- Danger zone ---------- */
+.danger-zone {
+  margin-top: 2.5rem;
+  max-width: 32rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--register);
+  border-radius: var(--radius);
+}
+.danger-zone h2 {
+  color: var(--register);
+}
+.btn-danger {
+  background: var(--register);
+}

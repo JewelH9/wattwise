@@ -4,7 +4,7 @@
 #include <esp_task_wdt.h>
 #include <time.h>
 #include "secrets.h"
-#define USE_PZEM 0          // 0 = simulator, 1 = real PZEM sensor
+#define USE_PZEM 1          // 0 = simulator, 1 = real PZEM sensor
 #if USE_PZEM
   #include "pzem_sensor.h"
 #else
@@ -12,7 +12,7 @@
 #endif
 
 // ================= Configuration =================
-const uint32_t SAMPLE_INTERVAL_MS = 10000;               // one reading every 10 s
+const uint32_t SAMPLE_INTERVAL_MS = 5000;               // one reading every 5 s
 const size_t   BUFFER_CAPACITY    = 360;                 // 1 hour of readings
 const size_t   BATCH_MAX          = 20;                  // readings per HTTP call
 const uint32_t WDT_TIMEOUT_S      = 30;
@@ -167,8 +167,6 @@ void takeSample() {
 }
 
 void healthCheck() {
-  // Only restart if we ARE online but sending is stuck. A restart wipes the RAM buffer,
-  // so we never restart just because Wi-Fi is down.
   if (WiFi.status() == WL_CONNECTED && millis() - lastSuccessAt > STUCK_RESTART_MS) {
     Serial.println("Online but nothing sent for 30 min -> restarting");
     delay(100);
@@ -189,8 +187,8 @@ void testHost(const char* host) {
 void diagnose() {
   testHost("www.google.com");
   testHost("httpbin.org");
-  testHost("aigcsrlmewoicdmalrxd.supabase.co");   // your project
-  testHost("aigcsrlmewoicdmalrxd.supabase.co");   // second try: first handshakes can time out
+  testHost("aigcsrlmewoicdmalrxd.supabase.co");
+  testHost("aigcsrlmewoicdmalrxd.supabase.co");
 }
 
 // ================= Arduino entry points =================
@@ -215,7 +213,7 @@ void setup() {
   }
   Serial.println(WiFi.status() == WL_CONNECTED ? "\nWi-Fi connected" : "\nWi-Fi not ready, will keep trying");
 
-  configTime(0, 0, "pool.ntp.org", "time.google.com");   // keep the clock in UTC
+  configTime(0, 0, "pool.ntp.org", "time.google.com");
   t0 = millis();
   while ((uint32_t)time(nullptr) < MIN_VALID_EPOCH && millis() - t0 < 15000) {
     delay(300);
