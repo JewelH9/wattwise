@@ -19,17 +19,21 @@ export default function LinkDevice() {
       p_name: name || null,
     });
     setBusy(false);
-    if (error) {
-      setError(
-        error.message.includes("invalid or already claimed")
-          ? "That code is not valid, or the device is already linked to an account."
-          : error.message,
+    if (error) return setError(error.message);
+    if (!data?.ok) {
+      return setError(
+        {
+          invalid_code: "That code is not valid. Check it and try again.",
+          too_many_attempts:
+            "Too many wrong codes. Please wait 15 minutes and try again.",
+          device_full:
+            "This device already has the maximum number of linked accounts.",
+        }[data?.error] ?? "Could not link the device.",
       );
-    } else {
-      await reload();
-      selectDevice(data); // claim_device returns the new device id
-      navigate("/");
     }
+    await reload();
+    selectDevice(data.device_id);
+    navigate("/");
   }
 
   return (

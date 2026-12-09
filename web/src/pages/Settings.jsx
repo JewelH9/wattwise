@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../auth/AuthContext";
+import Sharing from "../components/Sharing";
 
 const ZONES = [
   "Asia/Kolkata",
@@ -269,6 +270,7 @@ export default function Settings() {
         </button>
       </form>
 
+      <Sharing />
       <h2 className="section-gap">Account</h2>
       <p className="soft">Signed in as {user.email}</p>
       <p>

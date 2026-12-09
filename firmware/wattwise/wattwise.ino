@@ -4,7 +4,12 @@
 #include <esp_task_wdt.h>
 #include <time.h>
 #include "secrets.h"
-#include "simulator.h"
+#define USE_PZEM 0          // 0 = simulator, 1 = real PZEM sensor
+#if USE_PZEM
+  #include "pzem_sensor.h"
+#else
+  #include "simulator.h"
+#endif
 
 // ================= Configuration =================
 const uint32_t SAMPLE_INTERVAL_MS = 10000;               // one reading every 10 s
@@ -149,6 +154,10 @@ void takeSample() {
     return;
   }
   SensorReading r = sensorRead((uint32_t)now, SAMPLE_INTERVAL_MS / 1000.0f);
+  if (isnan(r.v) || isnan(r.i) || isnan(r.p) || isnan(r.e)) {
+    Serial.println("Sensor read failed, skipping this sample");
+    return;
+  }
   buffer.push({ (uint32_t)now, r.v, r.i, r.p, r.e });   // STORE FIRST, send second
 
   char iso[24];

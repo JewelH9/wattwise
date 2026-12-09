@@ -20,7 +20,7 @@ export function DeviceProvider({ children }) {
   const reload = useCallback(async () => {
     const { data, error } = await supabase
       .from("devices")
-      .select("id, name, last_seen")
+      .select("id, name, user_id, last_seen")
       .order("created_at");
     if (error) setError(error.message);
     else {
