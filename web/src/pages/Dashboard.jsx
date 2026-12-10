@@ -128,10 +128,10 @@ export default function Dashboard() {
   const online = now - seenAt < ONLINE_MS;
 
   const cycleKwh = summary?.cycle_kwh;
-  const bill =
-    tariff && summary
-      ? billFor(cycleKwh, tariff.slabs, tariff.fixed_charge)
-      : null;
+  const fixedCharge = tariff ? Number(tariff.fixed_charge || 0) : 0;
+  const energyCharge =
+    tariff && summary ? billFor(cycleKwh, tariff.slabs, 0) : null; // units only
+  const bill = energyCharge != null ? energyCharge + fixedCharge : null; // full bill, used by the budget bar
   const budget = tariff?.monthly_budget ? Number(tariff.monthly_budget) : null;
   const pct =
     bill != null && budget ? Math.min(100, (bill / budget) * 100) : null;
@@ -206,7 +206,14 @@ export default function Dashboard() {
           </div>
           <div>
             <dt>Bill so far</dt>
-            <dd>{bill != null ? rupees(bill) : "–"}</dd>
+            <dd>
+              {energyCharge != null ? rupees(energyCharge) : "–"}
+              {fixedCharge > 0 && (
+                <span className="fixed-note">
+                  + {rupees(fixedCharge)} fixed charge
+                </span>
+              )}
+            </dd>
           </div>
           <div>
             <dt>CO₂ this cycle</dt>

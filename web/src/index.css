@@ -638,3 +638,10 @@ a {
 .btn-danger {
   background: var(--register);
 }
+.fixed-note {
+  display: block;
+  font-stretch: 100%;
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
