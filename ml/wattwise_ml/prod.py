@@ -1,4 +1,3 @@
-"""Production logic for the WattWise worker. No network code here, so it can be tested offline."""
 from __future__ import annotations
 
 import math
@@ -171,7 +170,7 @@ def always_on(power, start_utc, tz_name):
     idx = pd.date_range(start_utc, periods=len(power), freq="min").tz_convert(tz_name)
     quiet = pd.Series(power, index=idx).rolling(60, min_periods=45).mean()
     per_day = quiet.groupby(quiet.index.date).min().dropna().iloc[:-1]      # drop today (incomplete)
-    if len(per_day) < 3:
+    if len(per_day) < 1:
         return None, None
     recent = float(per_day.iloc[-7:].median())
     earlier = per_day.iloc[-28:-7]
@@ -212,28 +211,38 @@ def cycle_bounds(now_utc, tz_name, billing_day):
     return start, datetime(ny, nm, billing_day, tzinfo=tz)
 
 
+MIN_DAY_MINUTES = 360         # a day counts once it has 6 hours of readings
+MIN_FORECAST_MINUTES = 360    # first forecast after 6 hours of data in total
+
+
 def forecast_bill(power, start_utc, tariff, now_utc):
-    """Units so far + expected usage for the rest of the cycle, from recent full days
-    (weekday and weekend averages once there are 2+ weeks, otherwise the plain daily average).
-    The range assumes days vary independently, so treat it as a rough guide, not a guarantee."""
+    """Units so far + expected usage for the rest of the cycle.
+    A day with gaps is scaled up to a full day at its own average power. With under 2 weeks of data it
+    uses the plain daily average, after that separate weekday and weekend averages. The range is wide
+    early on and narrows as data accumulates."""
     tz_name = tariff.get("timezone") or "Asia/Kolkata"
     idx = pd.date_range(start_utc, periods=len(power), freq="min").tz_convert(tz_name)
     s = pd.Series(power, index=idx)
     days = idx.date
-    kwh = (s / 60000.0).groupby(days).sum()            # one minute of W -> kWh; gaps count as zero
-    cover = s.notna().groupby(days).sum()
+    kwh = (s / 60000.0).groupby(days).sum()          # one minute of watts -> kWh; gaps add nothing
+    cover = s.notna().groupby(days).sum()            # minutes with a reading, per day
+
+    if int(s.notna().sum()) < MIN_FORECAST_MINUTES:
+        return None                                  # under 6 hours of data in total
 
     today = now_utc.astimezone(ZoneInfo(tz_name)).date()
     cycle_start, cycle_end = cycle_bounds(now_utc, tz_name, int(tariff.get("billing_day") or 1))
 
-    hist = {d: float(v) for d, v in kwh.items() if d < today and cover[d] >= 0.9 * MIN_PER_DAY}
-    if not hist:
-        return None                                    # under one full day of data: no forecast yet
+    day_total = {d: float(kwh[d]) * MIN_PER_DAY / float(cover[d])
+                 for d in kwh.index if cover[d] >= MIN_DAY_MINUTES}
+    base = {d: v for d, v in day_total.items() if d < today} or day_total
+    if not base:                                     # data is thinly spread over several days
+        base = {today: float(s.mean()) * 24 / 1000.0}
 
-    recent_days = sorted(hist)[-28:]
-    vals = np.array([hist[d] for d in recent_days])
-    weekdays = [hist[d] for d in recent_days if d.weekday() < 5]
-    weekends = [hist[d] for d in recent_days if d.weekday() >= 5]
+    recent_days = sorted(base)[-28:]
+    vals = np.array([base[d] for d in recent_days])
+    weekdays = [base[d] for d in recent_days if d.weekday() < 5]
+    weekends = [base[d] for d in recent_days if d.weekday() >= 5]
     use_dow = len(recent_days) >= 14 and len(weekdays) >= 5 and len(weekends) >= 2
 
     def expected(d):
@@ -248,7 +257,8 @@ def forecast_bill(power, start_utc, tariff, now_utc):
     future = sum(expected(today + timedelta(days=i)) for i in range(1, n_future + 1))
     units = so_far + remaining_today + future
 
-    std = float(vals.std(ddof=1)) if len(vals) >= 2 else 0.25 * float(vals.mean())
+    std = float(vals.std(ddof=1)) if len(vals) >= 2 else 0.0
+    std = max(std, (0.25 if len(vals) < 3 else 0.12) * float(vals.mean()))   # never claim more certainty than the data has
     frac_today = remaining_today / expected(today) if expected(today) > 0 else 0.0
     sigma = std * math.sqrt(max(n_future + frac_today, 0.0))
     lo, hi = max(so_far, units - 1.2816 * sigma), units + 1.2816 * sigma      # ~80% range
@@ -258,9 +268,9 @@ def forecast_bill(power, start_utc, tariff, now_utc):
         "units_so_far": so_far, "units_forecast": units, "units_low": lo, "units_high": hi,
         "amount_forecast": bill_for(units, slabs, fixed),
         "amount_low": bill_for(lo, slabs, fixed), "amount_high": bill_for(hi, slabs, fixed),
-        "days_of_data": len(hist),
+        "days_of_data": max(1, len(recent_days)),
         "cycle_start": cycle_start.astimezone(timezone.utc).isoformat(),
-        "model_version": "dow-mean-v1" if use_dow else "daily-mean-v1",
+        "model_version": "dow-mean-v2" if use_dow else "run-rate-v2",
     }
 
 

@@ -645,3 +645,9 @@ a {
   font-size: 0.8rem;
   color: var(--ink-soft);
 }
+.learning {
+  margin-bottom: 1rem;
+}
+.learning .budget-track {
+  margin: 0.5rem 0;
+}

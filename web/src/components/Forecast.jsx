@@ -31,8 +31,8 @@ export default function Forecast({ deviceId, budget }) {
       <section className="forecast">
         <h2>Predicted bill</h2>
         <p className="soft">
-          Not enough data yet. We need at least one full day of readings to
-          predict your bill.
+          Your first estimate appears after about 6 hours of readings, and it
+          gets sharper over the first weeks.
         </p>
       </section>
     );

@@ -28,6 +28,7 @@ inline SensorReading sensorRead(uint32_t, float) {
     if (Serial2.available()) {
       buf[len++] = Serial2.read();
     }
+    
   }
 
   if (len < 25 || buf[1] != 0x04 || buf[2] != 0x14) {
