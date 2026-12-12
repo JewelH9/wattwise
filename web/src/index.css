@@ -651,3 +651,6 @@ a {
 .learning .budget-track {
   margin: 0.5rem 0;
 }
+.facts div:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}

@@ -4,6 +4,7 @@ import { supabase } from "../lib/supabase";
 import { useAuth } from "../auth/AuthContext";
 import Sharing from "../components/Sharing";
 import ResetData from "../components/ResetData";
+import RenameDevice from "../components/RenameDevice";
 
 const ZONES = [
   "Asia/Kolkata",
@@ -271,6 +272,7 @@ export default function Settings() {
         </button>
       </form>
 
+      <RenameDevice />
       <Sharing />
       <ResetData />
       <h2 className="section-gap">Account</h2>

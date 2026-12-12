@@ -21,7 +21,7 @@ const uint32_t ENERGY_SAVE_MS     = 10UL * 60 * 1000;
 const uint32_t MIN_VALID_EPOCH    = 1700000000;          // anything earlier = clock not set
 
 // ================= Offline buffer =================
-struct Sample { uint32_t ts; float v, i, p, e; };
+struct Sample { uint32_t ts; float v, i, p, e, f, pf; };
 
 class RingBuffer {
   Sample items[BUFFER_CAPACITY];
@@ -91,8 +91,8 @@ size_t buildPayload(size_t k) {
     char iso[24];
     formatIso(s.ts, iso);
     n += snprintf(g_payload + n, sizeof(g_payload) - n,
-      "%s{\"ts\":\"%s\",\"v\":%.1f,\"i\":%.2f,\"p\":%.1f,\"e\":%.4f}",
-      j ? "," : "", iso, s.v, s.i, s.p, s.e);
+      "%s{\"ts\":\"%s\",\"v\":%.1f,\"i\":%.3f,\"p\":%.1f,\"e\":%.4f,\"f\":%.1f,\"pf\":%.2f}",
+      j ? "," : "", iso, s.v, s.i, s.p, s.e, s.f, s.pf);
   }
   n += snprintf(g_payload + n, sizeof(g_payload) - n, "]}");
   return n;
@@ -158,12 +158,12 @@ void takeSample() {
     Serial.println("Sensor read failed, skipping this sample");
     return;
   }
-  buffer.push({ (uint32_t)now, r.v, r.i, r.p, r.e });   // STORE FIRST, send second
+  buffer.push({ (uint32_t)now, r.v, r.i, r.p, r.e, r.f, r.pf });   // STORE FIRST, send second
 
   char iso[24];
   formatIso((uint32_t)now, iso);
-  Serial.printf("[%s] P=%.0f W  V=%.1f  I=%.2f A  E=%.3f kWh | buffer=%u\n",
-                iso, r.p, r.v, r.i, r.e, (unsigned)buffer.count());
+  Serial.printf("[%s] P=%.0f W  V=%.1f  I=%.3f A  f=%.1f Hz  pf=%.2f  E=%.3f kWh | buffer=%u\n",
+                iso, r.p, r.v, r.i, r.f, r.pf, r.e, (unsigned)buffer.count());
 }
 
 void healthCheck() {

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useDevices } from "../devices/DeviceContext";
 import Register from "../components/Register";
-import { billFor, rupees, ago, fmtDay } from "../lib/format";
+import { billFor, rupees, ago, fmtDay, powerFactor } from "../lib/format";
 import Forecast from "../components/Forecast";
 import Insights from "../components/Insights";
 
@@ -42,7 +42,7 @@ export default function Dashboard() {
     const [r, s, a] = await Promise.all([
       supabase
         .from("readings")
-        .select("ts, voltage_v, current_a, power_w")
+        .select("ts, voltage_v, current_a, power_w, frequency_hz, power_factor")
         .eq("device_id", deviceId)
         .order("ts", { ascending: false })
         .limit(1),
@@ -126,6 +126,7 @@ export default function Dashboard() {
     latest ? new Date(latest.ts).getTime() : 0,
   );
   const online = now - seenAt < ONLINE_MS;
+  const pf = powerFactor(latest);
 
   const cycleKwh = summary?.cycle_kwh;
   const fixedCharge = tariff ? Number(tariff.fixed_charge || 0) : 0;
@@ -218,6 +219,18 @@ export default function Dashboard() {
           <div>
             <dt>CO₂ this cycle</dt>
             <dd>{co2 != null ? co2.toFixed(1) : "–"} kg</dd>
+          </div>
+          <div>
+            <dt>Frequency</dt>
+            <dd>
+              {latest?.frequency_hz != null
+                ? `${latest.frequency_hz.toFixed(1)} Hz`
+                : "–"}
+            </dd>
+          </div>
+          <div>
+            <dt>Power factor</dt>
+            <dd>{pf != null ? pf.toFixed(2) : "–"}</dd>
           </div>
         </dl>
       </section>

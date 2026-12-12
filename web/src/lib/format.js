@@ -41,3 +41,10 @@ export function marginalRate(units, slabs) {
   }
   return 0;
 }
+
+export function powerFactor(r) {
+  if (!r || r.power_w < 3) return null;
+  if (r.power_factor != null && r.power_factor > 0) return r.power_factor;
+  const apparent = r.voltage_v * r.current_a;
+  return apparent > 0 ? Math.min(1, r.power_w / apparent) : null;
+}

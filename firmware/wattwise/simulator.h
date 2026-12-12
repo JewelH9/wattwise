@@ -9,7 +9,7 @@
 #define BTN_PIN        14       // button to GND ("inject fault")
 #define POT_PIN        34       // potentiometer ("extra load"), ADC1 pin
 
-struct SensorReading { float v, i, p, e; };   // volts, amps, watts, kWh
+struct SensorReading { float v, i, p, e, f, pf; };   // volts, amps, watts, kWh, hertz, power factor
 
 static Preferences g_prefs;
 static double   g_energyKwh = 0.0;
@@ -58,5 +58,5 @@ inline SensorReading sensorRead(uint32_t utcNow, float dtSec) {
   float i = p / (v * 0.9f);                                // power factor ~0.9
   g_energyKwh += p * dtSec / 3600000.0;                    // W x s -> kWh
 
-  return { v, i, p, (float)g_energyKwh };
+  return { v, i, p, (float)g_energyKwh, 50.0f + random(-5, 6) / 100.0f, 0.90f };
 }
