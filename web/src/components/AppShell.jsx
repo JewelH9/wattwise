@@ -50,6 +50,7 @@ function Layout() {
           Dashboard
         </NavLink>
         <NavLink to="/history">History</NavLink>
+        <NavLink to="/analysis">Analysis</NavLink>
         <NavLink to="/alerts">
           Alerts
           {unread > 0 && (
