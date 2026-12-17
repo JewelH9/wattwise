@@ -31,11 +31,15 @@ export default function Landing() {
     <div className="landing">
       <header className="landing-top">
         <span className="landing-brand">WattWise</span>
-        <a className="textbtn" href={REPO_URL}>
-          Source code
-        </a>
+        <span className="guide-nav">
+          <Link className="textbtn" to="/guide">
+            Setup guide
+          </Link>
+          <a className="textbtn" href={REPO_URL}>
+            Source code
+          </a>
+        </span>
       </header>
-
       <main>
         <section className="hero">
           <h1>See what your power costs before the bill arrives.</h1>
@@ -53,6 +57,9 @@ export default function Landing() {
               to={session ? "/" : "/login"}
             >
               {session ? "Open dashboard" : "Use in browser"}
+            </Link>
+            <Link className="btn btn-inline btn-light" to="/guide">
+              How to set it up
             </Link>
           </div>
           <p className="soft">Android 7 or newer. Free.</p>

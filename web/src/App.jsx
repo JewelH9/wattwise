@@ -10,6 +10,7 @@ import LinkDevice from "./pages/LinkDevice";
 import Landing from "./pages/Landing";
 import ResetPassword from "./pages/ResetPassword";
 import Analysis from "./pages/Analysis";
+import Guide from "./pages/Guide";
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
           <Route path="/login" element={<Auth />} />
           <Route path="/welcome" element={<Landing />} />
           <Route path="/reset-password" element={<ResetPassword />} />
+          <Route path="/guide" element={<Guide />} />
           <Route element={<AppShell />}>
             <Route index element={<Dashboard />} />
             <Route path="history" element={<History />} />

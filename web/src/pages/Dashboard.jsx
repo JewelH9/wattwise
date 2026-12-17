@@ -114,7 +114,8 @@ export default function Dashboard() {
         )}
         <p className="lead">
           No devices yet. <Link to="/link">Add your first device</Link> to start
-          seeing your usage.
+          seeing your usage. New here? Read the{" "}
+          <Link to="/guide">setup guide</Link>.
         </p>
       </>
     );

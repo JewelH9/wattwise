@@ -1,6 +1,6 @@
 import { useDevices } from "../devices/DeviceContext";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 
 export default function LinkDevice() {
@@ -41,6 +41,9 @@ export default function LinkDevice() {
       <h1>Add a device</h1>
       <p className="lead">
         Enter the pairing code that came with your WattWise device.
+      </p>
+      <p className="soft">
+        No code yet? <Link to="/guide">Read the setup guide</Link>.
       </p>
       <form onSubmit={handleSubmit} className="narrow">
         <div className="field">
