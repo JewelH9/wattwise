@@ -30,6 +30,10 @@ It is a **meter**, not a smart plug. It watches and reports, and never switches 
 - **Safe through Wi-Fi drops:** the device keeps about 30 minutes of readings and sends them when the connection comes back.
 - **Setup guide:** a step-by-step page inside the app for people who have never done this, with a tool that writes the device's settings file for you.
 
+![Website](docs/welcome.jpg)
+![Dashboard](docs/dashboard.jpg)
+![Analysis](docs/analysis.jpg)
+
 ## How WattWise is different from products you can buy today
 
 There are good products on the market already. This is how they compare.
